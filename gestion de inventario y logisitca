@@ -1,0 +1,305 @@
+-- ====================================================================
+-- 1. RESETEO SEGURO Y LIMPIEZA DE LA BASE DE DATOS
+-- ====================================================================
+SET FOREIGN_KEY_CHECKS = 0;
+DROP DATABASE IF EXISTS SHOE_V12; 
+CREATE DATABASE SHOE_V12;
+USE SHOE_V12;
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- ====================================================================
+-- 2. CREACIÓN DE LA TABLA TIENDAS E INSERCIONES
+-- ====================================================================
+CREATE TABLE tiendas (
+    id_tienda VARCHAR(10) PRIMARY KEY,
+    nombre_tienda VARCHAR(50),
+    ubicacion VARCHAR(100)
+);
+
+INSERT INTO tiendas (id_tienda, nombre_tienda, ubicacion) 
+VALUES 
+('001', 'Insurgentes', 'CDMX'), 
+('002', 'Allende', 'CDMX');
+
+-- ====================================================================
+-- 3. CREACIÓN DE LA TABLA PRODUCTOS (Catálogo optimizado sin columna 'tallas')
+-- ====================================================================
+CREATE TABLE productos (
+    id_producto VARCHAR(20) PRIMARY KEY,
+    id_marca VARCHAR(50),
+    id_modelo VARCHAR(50),
+    id_codigo VARCHAR(50),
+    categoria VARCHAR(50),
+    sub_categoria VARCHAR(50),
+    descripcion VARCHAR(150),
+    genero VARCHAR(20),
+    color VARCHAR(50),
+    stock_estandar INT,
+    precio_unitario DECIMAL(10,2),
+    precio_venta DECIMAL(10,2),
+    id_proveedor VARCHAR(20),
+    clave_proveedor VARCHAR(20),
+    fecha_entrada DATE,
+    estatus VARCHAR(20)
+);
+
+INSERT INTO productos (
+    id_producto, id_marca, id_modelo, id_codigo, categoria, sub_categoria, 
+    descripcion, genero, color, stock_estandar, precio_unitario, precio_venta, 
+    id_proveedor, clave_proveedor, fecha_entrada, estatus
+)
+VALUES 
+('P-001','Yenson','10221','400033','sandalia deportiva','sandalia de goma','para practicas deportivas en la playa','niño','azul-rojo',9,200.00,499.90,'prov-89','TTY221','2026-06-01','Activo'),
+('P-002','Yenson','10249','400188','tennis casual','urbano','ideal para oufits relajados','niño','cafe-blanco',4,300.00,629.90,'prov-89','GRH222','2026-06-01','Activo'),
+('P-003','tropic','2781','300127','sandalia plana','sandalia de goma','para uso aire libre','niña','rosa',6,120.00,299.90,'prov-70','LKK961','2026-06-01','Activo'),
+('P-004','tropic','3022','300145','calzado deportivo','urbano','para hacer actividades fisicas','niña','rosa-blanco-negro',4,325.00,649.90,'prov-70','IOL962','2026-06-01','Activo'),
+('P-005','tropic','3022','300146','calzado deportivo','urbano','para hacer actividades fisicas','niña','rosa-blanco-negro',4,348.50,699.90,'prov-70','RTF971','2026-06-01','Activo'),
+('P-006','jrterre','608','410008','bota casual','urbano','para practicas de campismo','niño','cafe-negro',4,190.00,350.00,'prov-431','FKQ4562','2026-06-01','Activo'),
+('P-007','jrterre','608','410007','bota casual','urbano','para practicas de campismo','niño','marino-negro',4,190.00,250.00,'prov-431','ZXC456','2026-06-01','Activo'),
+('P-008','Mr anthony','1209','400330','zapato formal','formal-urbano','para trabajos administravos','caballero','negro',9,348.00,749.90,'SSB-433','YYL302','2026-06-01','Activo'),
+('P-009','Mr anthony','1209','400330','zapato formal','formal-urbano','para trabajos administravos','caballero','cafe',9,348.00,749.90,'SSB-433','ÑPO301','2026-06-01','Activo'),
+('P-010','maxiflex','40101','401890','sandalia tipo huarache','sandalia de playa','para paseos en la playa','caballero','negro',5,400.00,849.90,'maxmoda-223','XGA1011','2026-06-01','Activo'),
+('P-011','maxiflex','40101','401891','sandalia tipo huarache','sandalia de playa','para paseos en la playa','caballero','marino',5,400.00,849.90,'maxmoda-223','APB1010','2026-06-01','Activo'),
+('P-012','sport G','90711','500110','calzado deportivo','sub-urbano','para acitvidades deportivas','caballero','blanco-azul-rojo',9,349.00,699.90,'sport company-890','BNM990','2026-06-01','Activo'),
+('P-013','sport G','90711','500112','calzado deportivo','sub-urbano','para acitvidades deportivas','caballero','negro-azul-rojo',9,349.00,699.90,'sport company-890','WER990','2026-06-01','Activo'),
+('P-014','Beleny','anahi','200218','calzado deportivo','urbano','para practicas deportivas','dama','blanco-latte',8,200.00,599.90,'prov-l-178','YHT650','2026-06-01','Activo'),
+('P-015','Beleny','anahi','200219','calzado deportivo','urbano','para practicas deportivas','dama','negro-latte',8,300.00,599.90,'prov-l-179','FRC651','2026-06-01','Activo'),
+('P-016','Beleny','alicia','302010','zapatilla','sandalia','calzado de moda','dama','rojo charol',8,318.50,629.90,'prov-l-181','SJP671','2026-06-02','Activo'),
+('P-017','Beleny','alicia','302011','zapatilla','sandalia','calzado de moda','dama','negro charol',8,318.50,629.90,'prov-l-180','SJQ672','2026-06-02','Activo'),
+('P-018','Tochred','1123','600001','calzado deportivo','running','para correr','caballero','negro',10,800.00,1599.90,'N-41','MHYL02','2026-06-02','Activo'),
+('P-019','ILonus','40021','600002','tenis casual','urbano','uso diario','dama','blanco',8,680.00,1499.90,'prov-v789','VVM298','2026-06-02','Activo'),
+('P-020','Sport-Active','50009','600081','calzado deportivo','escolar','uniforme escolar','niño','negro',9,349.00,699.90,'prov-503','KK677','2026-06-02','Activo'),
+('P-021','sporforce','50004','600004','tenis deportivo','running','entrenamiento','niña','rosa',9,345.00,749.90,'prov-504','II089','2026-06-02','Activo'),
+('P-022','MEX-SHOE','50005','600005','tenis casual','urbano','calzado nacional','caballero','blanco',8,450.00,899.90,'prov-505','RT7890','2026-06-02','Activo'),
+('P-023','T-pro','50006','600006','zapato formal','vestir','eventos formales','dama','negro',8,449.90,999.90,'prov-506','PO1098','2026-06-02','Activo'),
+('P-024','Blocky','50007','600007','sandalia','playa','uso en playa','niña','azul',6,190.00,399.90,'prov-507','QWT1289','2026-06-02','Activo'),
+('P-025','Runred','50008','600008','tenis deportivo','gym','para uso entrenamiento','dama','gris',10,850.00,1699.90,'prov-501','THJ889','2026-06-02','Activo'),
+('P-026','ILonus','50009','600009','calzado deportivo','futbol','cancha','caballero','blanco-negro',10,800.00,1799.90,'prov-502','IKH1679','2026-06-02','Activo'),
+('P-027','Sport-Active','50010','600010','tenis deportivo','futbol','cancha','niño','azul',8,290.00,649.90,'prov-503','GNM1780','2026-06-02','Activo'),
+('P-028','sporforce','50011','600011','tenis casual','escolar','para regreso al clases','niña','negro',8,250.00,599.90,'prov-504','K1110','2026-06-02','Activo'),
+('P-029','MEX-SHOE','50012','600012','tenis casual','urbano','calzado nacional','dama','rojo',8,340.00,799.90,'prov-505','I2019','2026-06-02','Activo'),
+('P-030','T-pro','50013','600013','zapato formal','vestir','oficina','caballero','café',4,500.00,1099.90,'prov-506','APM1819','2026-06-02','Activo'),
+('P-031','Blocky','50014','600014','sandalia','casual','verano','dama','beige',10,240.00,499.90,'prov-507','SAO123','2026-06-03','Activo'),
+('P-032','Runred','1109','740015','tenis deportivo','running','alto rendimiento','caballero','azul',10,850.00,1699.90,'prov-501','ZXK235','2026-06-03','Activo'),
+('P-033','ILonus','50016','680016','tenis casual','urbano','uso diario','dama','negro',10,700.00,1399.90,'prov-502','MLM681','2026-06-03','Activo'),
+('P-034','Sport-Active','50017','601017','tenis deportivo','futbol','cancha','niño','blanco',19,290.00,699.90,'prov-503','ITJ779','2026-06-03','Activo'),
+('P-035','sporforce','19018','600018','tenis deportivo','escolar','uso para uniforme escolaridad','niña','rosa',9,290.00,649.90,'prov-504','U8711','2026-06-03','Activo'),
+('P-036','MEX-SHOE','48019','600019','tenis casual','urbano','calzado nacional','caballero','negro',4,400.00,899.90,'prov-505','T6311','2026-06-03','Activo'),
+('P-037','T-pro','34020','600020','zapato formal','vestir','oficina','dama','café',8,449.90,999.90,'prov-506','A02021','2026-06-03','Activo'),
+('P-038','Blocky','18001','600021','sandalia','playa','verano','niña','morado',8,380.00,399.90,'prov-507','W3110','2026-06-03','Activo'),
+('P-039','Runred','1108','800022','tenis deportivo','gym','entrenamiento','dama','gris',10,800.00,1599.90,'prov-501','E4409','2026-06-03','Activo'),
+('P-040','ILonus','40023','780023','calzado deportivo','futbol','cancha','caballero','blanco',10,900.00,1799.90,'prov-502','Y5610','2026-06-03','Activo'),
+('P-041','Sport-Active','50024','600024','tenis deportivo','escolar','para uniforme escolar','niña','azul',9,280.00,599.90,'prov-503','I01177','2026-06-03','Activo'),
+('P-042','sporforce','19039','600025','tenis casual','urbano','uso diario','niño','negro',9,290.00,649.90,'prov-504','S9881','2026-06-03','Activo'),
+('P-043','MEX-SHOE','11268','600026','tenis casual','urbano','calzado nacional','dama','rojo',8,340.00,799.90,'prov-505','H7179','2026-06-03','Activo'),
+('P-044','T-pro','50027','600027','zapato formal','vestir','eventos','caballero','negro',4,500.00,1099.90,'prov-506','F1298','2026-06-03','Activo'),
+('P-045','Blocky','50028','780028','sandalia','casual','verano','dama','beige',10,200.00,499.90,'prov-507','J14811','2026-06-03','Activo'),
+('P-046','Runred','1109','689029','tenis deportivo','running','alto rendimiento','caballero','negro',10,900.00,1799.90,'prov-501','N12023','2026-06-04','Activo'),
+('P-047','ILonus','50030','600030','tenis casual','urbano','uso diario','dama','blanco-latte',10,750.00,1499.90,'prov-502','N1055','2026-06-04','Activo'),
+('P-048','Sport-Active','50031','600031','tenis','deportivo','futbol cancha','niño','verde',9,300.00,699.90,'prov-503','LKV456','2026-06-04','Activo'),
+('P-049','sporforce','19022','600032','tenis','deportivo','escolar uniforme','niña','azul',9,320.00,649.90,'prov-504','HJK978','2026-06-04','Activo'),
+('P-050','MEX-SHOE','50033','600033','tenis casual','urbano','calzado nacional','caballero','gris-negro',9,449.00,899.90,'prov-505','PI0278','2026-06-04','Activo'),
+('P-051','T-pro','50034','600034','zapato formal','vestir','oficina','dama','negro',8,449.90,999.90,'prov-506','DGH119','2026-06-04','Activo'),
+('P-052','Blocky','50035','600035','sandalia','playa','verano','niño','azul',4,199.00,399.90,'prov-507','FZC1700','2026-06-04','Activo'),
+('P-053','Runred','1107','600036','tenis deportivo','gym','entrenamiento','dama','rosa',10,800.00,1599.90,'prov-501','TZAA1220','2026-06-04','Activo'),
+('P-054','ILonus','50037','600037','calzado deportivo','futbol','cancha','caballero','azul',10,950.00,1899.90,'prov-502','PXW909','2026-06-04','Activo'),
+('P-055','Sport-Active','50038','600038','tenis deportivo','escolar','uniforme escolar','niña','negro',9,280.00,599.90,'prov-503','C9002','2026-06-04','Activo'),
+('P-056','Forcerun','9040-G','880039','tenis deportivo','running','alto rendimiento','unisex','olivo-negro',16,410.00,829.90,'P-ML88','K891','2026-06-05','Activo'),
+('P-057','Forcerun','9039-W','890022','tenis deportivo','running','alto rendimiento','dama','rosa-negro',5,449.00,899.90,'P-ML88','K894','2026-06-05','Activo'),
+('P-058','valy','larissa','569001','sandalia plana','casual','primavera','dama','beige-cafe',5,200.00,399.90,'J-9086','v2333','2026-06-05','Activo'),
+('P-059','valy','larissa','569002','sandalia plana','casual','primavera','dama','blanco-oro',5,200.00,399.90,'J-9086','v2333','2026-06-05','Activo'),
+('P-060','valy','monica','569003','sandalia tipo huarache','sandalia de playa','uso de playa','dama','negro-plata',5,200.90,419.90,'J-9091','v2333','2026-06-05','Activo'),
+('P-061','valy','monica','569004','sandalia tipo huarache','sandalia de playa','uso de playa','dama','cafe americano',5,419.90,419.90,'J-9091','v2333','2026-06-05','Activo'),
+('P-062','Tonyflex','120002','765431','sandalia tipo huarache','casual','verano','dama','beige',8,449.00,899.90,'flx-809','flx-678','2026-06-05','Activo'),
+('P-063','Tonyflex','120002','765434','sandalia tipo huarache','casual','verano','dama','azul marino',8,449.00,899.90,'flx-809','flx-678','2026-06-05','Activo'),
+('P-064','Tonyflex','450001','902344','sandalia','casual','verano','caballero','negro',9,410.00,929.90,'flx-809','flx-688','2026-06-05','Activo'),
+('P-065','Tonyflex','450001','902344','sandalia','casual','verano','caballero','cafe oscuro',9,410.00,929.90,'flx-809','flx-688','2026-06-05','Activo');
+-- ====================================================================
+-- 4. TABLA INTERMEDIA PARA LAS TALLAS POR PRODUCTO
+-- ====================================================================
+CREATE TABLE producto_tallas (
+    id_producto VARCHAR(20),
+    rango_tallas VARCHAR(50),
+    PRIMARY KEY (id_producto),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+
+INSERT INTO producto_tallas (id_producto, rango_tallas)
+VALUES 
+('P-001', '18.0-25.0'), ('P-002', '18.0-21.0'), ('P-003', '15.0-21.0'), ('P-004', '18.0-21.05'),
+('P-005', '22.0-25.0'), ('P-006', '18.0-21.0'), ('P-007', '18.0-21.0'), ('P-008', '25.0-29.0'),
+('P-009', '25.0-29.0'), ('P-010', '25.0-29.0'), ('P-011', '25.0-29.0'), ('P-012', '25.0-29.0'),
+('P-013', '25.0-29.0'), ('P-014', '22.5-26.0'), ('P-015', '22.5-26.0'), ('P-016', '22.5-26.0'),
+('P-017', '22.5-26.0'), ('P-018', '25.0-29.5'), ('P-019', '22.0-26.5'), ('P-020', '17.5-21.5'),
+('P-021', '17.5-21.5'), ('P-022', '26.0-29.0'), ('P-023', '22.5-26.0'), ('P-024', '18.0-21.0'),
+('P-025', '22.0-26.5'), ('P-026', '25.0-29.5'), ('P-027', '18.0-25.0'), ('P-028', '18.0-25.0'),
+('P-029', '22.5-26.0'), ('P-030', '26.0-29.0'), ('P-031', '22.0-26.5'), ('P-032', '25.0-29.5'),
+('P-033', '22.0-26.5'), ('P-034', '17.5-21.5'), ('P-035', '17.5-21.5'), ('P-036', '26.0-29.0'),
+('P-037', '22.5-26.0'), ('P-038', '18.0-21.0'), ('P-039', '22.0-26.5'), ('P-040', '25.0-29.5'),
+('P-041', '18.0-25.0'), ('P-042', '18.0-25.0'), ('P-043', '22.5-26.0'), ('P-044', '26.0-29.0'),
+('P-045', '22.0-26.5'), ('P-046', '25.0-29.5'), ('P-047', '22.0-26.5'), ('P-048', '17.5-21.5'),
+('P-049', '17.5-21.5'), ('P-050', '26.0-29.0'), ('P-051', '22.5-26.0'), ('P-052', '18.0-21.0'),
+('P-053', '22.0-26.5'), ('P-054', '25.0-29.5'), ('P-055', '18.0-25.0'), ('P-056', '22.0-29.0'),
+('P-057', '22.0-26.0'), ('P-058', '22.0-26.0'), ('P-059', '22.0-26.0'), ('P-060', '22.0-26.0'),
+('P-061', '22.0-26.0'), ('P-062', '22.5-26.0'), ('P-063', '22.5-26.0'), ('P-064', '25.0-29.0'),
+('P-065', '25.0-29.0');
+
+-- ====================================================================
+-- 5. TABLA INVENTARIO (Continuación de tu flujo de la última captura)
+-- ====================================================================
+CREATE TABLE inventario (
+    id_tienda VARCHAR(10),
+    id_producto VARCHAR(20),
+    cantidad_disponible INT,
+    fecha_entrada DATE,
+    PRIMARY KEY (id_tienda, id_producto),
+    FOREIGN KEY (id_tienda) REFERENCES tiendas(id_tienda),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+
+-- ==========================================
+-- TABLA INVENTARIO POR TIENDA
+-- ==========================================
+
+-- ====================================================================
+-- 5. TABLA INVENTARIO (CORREGIDA)
+-- ====================================================================
+DROP TABLE IF EXISTS inventario;
+CREATE TABLE inventario (
+    id_inventario INT AUTO_INCREMENT PRIMARY KEY,
+    id_tienda VARCHAR(10),
+    id_producto VARCHAR(20), -- Cambiado a VARCHAR(20) para coincidir con productos
+    cantidad_disponible INT,
+    fecha_entrada DATE,
+    FOREIGN KEY (id_tienda) REFERENCES tiendas(id_tienda),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+
+INSERT INTO inventario (id_tienda, id_producto, cantidad_disponible, fecha_entrada)
+VALUES
+-- TIENDA INSURGENTES
+('001','P-001',8,'2026-06-01'),('001','P-002',4,'2026-06-01'),('001','P-003',7,'2026-06-01'),
+('001','P-004',4,'2026-06-01'),('001','P-005',4,'2026-06-01'),('001','P-006',2,'2026-06-01'),
+('001','P-007',1,'2026-06-01'),('001','P-008',9,'2026-06-01'),('001','P-009',9,'2026-06-01'),
+('001','P-010',5,'2026-06-01'),('001','P-011',5,'2026-06-01'),('001','P-012',9,'2026-06-01'),
+('001','P-013',9,'2026-06-01'),('001','P-014',8,'2026-06-01'),('001','P-015',8,'2026-06-01'),
+('001','P-016',8,'2026-06-02'),('001','P-017',8,'2026-06-02'),('001','P-018',10,'2026-06-02'),
+('001','P-019',8,'2026-06-02'),('001','P-020',12,'2026-06-02'),('001','P-021',9,'2026-06-02'),
+('001','P-022',11,'2026-06-02'),('001','P-023',7,'2026-06-02'),('001','P-024',12,'2026-06-02'),
+('001','P-025',6,'2026-06-02'),('001','P-026',13,'2026-06-02'),('001','P-027',15,'2026-06-02'),
+('001','P-028',10,'2026-06-02'),('001','P-029',9,'2026-06-02'),('001','P-030',8,'2026-06-02'),
+('001','P-031',12,'2026-06-03'),('001','P-032',9,'2026-06-03'),('001','P-033',7,'2026-06-03'),
+('001','P-034',14,'2026-06-03'),('001','P-035',11,'2026-06-03'),('001','P-036',10,'2026-06-03'),
+('001','P-037',6,'2026-06-03'),('001','P-038',13,'2026-06-03'),('001','P-039',8,'2026-06-03'),
+('001','P-040',12,'2026-06-03'),('001','P-041',15,'2026-06-03'),('001','P-042',9,'2026-06-03'),
+('001','P-043',8,'2026-06-03'),('001','P-044',7,'2026-06-03'),('001','P-045',10,'2026-06-03'),
+('001','P-046',11,'2026-06-04'),('001','P-047',6,'2026-06-04'),('001','P-048',12,'2026-06-04'),
+('001','P-049',14,'2026-06-04'),('001','P-050',9,'2026-06-04'),('001','P-051',8,'2026-06-04'),
+('001','P-052',15,'2026-06-04'),('001','P-053',7,'2026-06-04'),('001','P-054',10,'2026-06-04'),
+('001','P-055',13,'2026-06-04'),('001','P-056',18,'2026-06-05'),('001','P-057',10,'2026-06-05'),
+('001','P-058',10,'2026-06-05'),('001','P-059',10,'2026-06-05'),('001','P-060',10,'2026-06-05'),
+('001','P-061',10,'2026-06-05'),('001','P-062',8,'2026-06-05'),('001','P-063',8,'2026-06-05'),
+('001','P-064',10,'2026-06-05'),('001','P-065',10,'2026-06-05'),
+-- TIENDA ALLENDE
+('002','P-001',6,'2026-06-01'),('002','P-002',4,'2026-06-01'),('002','P-003',4,'2026-06-01'),
+('002','P-004',5,'2026-06-01'),('002','P-005',3,'2026-06-01'),('002','P-006',3,'2026-06-01'),
+('002','P-007',2,'2026-06-01'),('002','P-008',7,'2026-06-01'),('002','P-009',6,'2026-06-01'),
+('002','P-010',4,'2026-06-01'),('002','P-011',3,'2026-06-01'),('002','P-012',6,'2026-06-01'),
+('002','P-013',4,'2026-06-01'),('002','P-014',2,'2026-06-01'),('002','P-015',2,'2026-06-01'),
+('002','P-016',4,'2026-06-02'),('002','P-017',8,'2026-06-02'),('002','P-018',7,'2026-06-02'),
+('002','P-019',5,'2026-06-02'),('002','P-020',7,'2026-06-02'),('002','P-021',4,'2026-06-02'),
+('002','P-022',6,'2026-06-02'),('002','P-023',7,'2026-06-02'),('002','P-024',6,'2026-06-02'),
+('002','P-025',6,'2026-06-02'),('002','P-026',6,'2026-06-02'),('002','P-027',7,'2026-06-02'),
+('002','P-028',3,'2026-06-02'),('002','P-029',9,'2026-06-02'),('002','P-030',8,'2026-06-02'),
+('002','P-031',3,'2026-06-03'),('002','P-032',9,'2026-06-03'),('002','P-033',7,'2026-06-03'),
+('002','P-034',7,'2026-06-03'),('002','P-035',6,'2026-06-03'),('002','P-036',10,'2026-06-03'),
+('002','P-037',6,'2026-06-03'),('002','P-038',9,'2026-06-03'),('002','P-039',8,'2026-06-03'),
+('002','P-040',7,'2026-06-03'),('002','P-041',4,'2026-06-03'),('002','P-042',9,'2026-06-03'),
+('002','P-043',8,'2026-06-03'),('002','P-044',7,'2026-06-03'),('002','P-045',8,'2026-06-03'),
+('002','P-046',5,'2026-06-04'),('002','P-047',6,'2026-06-04'),('002','P-048',8,'2026-06-04'),
+('002','P-049',5,'2026-06-04'),('002','P-050',9,'2026-06-04'),('002','P-051',8,'2026-06-04'),
+('002','P-052',2,'2026-06-04'),('002','P-053',7,'2026-06-04'),('002','P-054',5,'2026-06-04'),
+('002','P-055',7,'2026-06-04'),('002','P-056',12,'2026-06-05'),('002','P-057',1,'2026-06-05'),
+('002','P-058',4,'2026-06-05'),('002','P-059',5,'2026-06-05'),('002','P-060',6,'2026-06-05'),
+('002','P-061',5,'2026-06-05'),('002','P-062',9,'2026-06-05'),('002','P-063',7,'2026-06-05'),
+('002','P-064',4,'2026-06-05'),('002','P-065',6,'2026-06-05');
+
+-- ====================================================================
+-- 6. CONSULTA DE VALIDACIÓN
+-- ====================================================================
+SELECT 
+    t.nombre_tienda,
+    p.id_modelo,
+    p.descripcion,
+    i.cantidad_disponible
+FROM inventario i
+INNER JOIN tiendas t ON i.id_tienda = t.id_tienda
+INNER JOIN productos p ON i.id_producto = p.id_producto;
+
+-- ====================================================================
+-- 7. TABLA RUTAS Y TRANSPORTE (CORREGIDA Y COMPATIBLE)
+-- ====================================================================
+DROP TABLE IF EXISTS rutas_transporte;
+CREATE TABLE rutas_transporte (
+    id_ruta VARCHAR(20) PRIMARY KEY, -- Cambiado a VARCHAR para soportar 'R-001'
+    id_producto VARCHAR(20),
+    id_marca VARCHAR(20),
+    id_modelo VARCHAR(20),
+    id_codigo VARCHAR(30),
+    categoria VARCHAR(50),
+    sub_categoria VARCHAR(50),
+    genero VARCHAR(30),
+    talla VARCHAR(10),
+    cantidad INT,
+    precio_inventario DECIMAL(10,2),
+    tienda_origen VARCHAR(50),      -- Ampliado para soportar los nombres completos que pusiste
+    tienda_destino VARCHAR(50),     -- Ampliado para soportar los nombres completos que pusiste
+    fecha_solicitado DATE,
+    horario_solicitado TIME,         -- Requiere formato de 24h 'HH:MM:SS'
+    horario_salida TIME,             -- Requiere formato de 24h 'HH:MM:SS'
+    fecha_salida DATE,
+    distancia DECIMAL(10,2),
+    tiempo_traslado_minutos INT,
+    tipo_transporte VARCHAR(50),
+    costo_traslado DECIMAL(10,2),
+    estatus_movimiento VARCHAR(30),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto) ON DELETE CASCADE
+);
+
+INSERT INTO rutas_transporte ( 
+    id_ruta, id_producto, id_marca, id_modelo, id_codigo, categoria, sub_categoria, 
+    genero, talla, cantidad, precio_inventario, tienda_origen, tienda_destino, 
+    fecha_solicitado, horario_solicitado, horario_salida, fecha_salida, distancia, 
+    tiempo_traslado_minutos, tipo_transporte, costo_traslado, estatus_movimiento 
+)
+VALUES  
+('R-001','P-003','tropic','2781','300127','sandalia plana','sandalia de goma','niña','18.0',1,299.90,'001 INSURGENTES','002 ALLENDE','2026-06-03','09:50:00','10:15:00','2026-06-03',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-002','P-003','tropic','2781','300127','sandalia plana','sandalia de goma','niña','20.0',1,299.90,'001 INSURGENTES','002 ALLENDE','2026-06-03','09:50:00','10:16:00','2026-06-03',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-003','P-005','tropic','3022','300146','calzado deportivo','urbano','niña','24.0',1,699.90,'001 INSURGENTES','002 ALLENDE','2026-06-03','09:50:00','10:17:00','2026-06-03',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-004','P-008','Mr anthony','1209','400330','zapato formal','formal-urbano','caballero','27.0',1,749.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:05:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-005','P-010','maxiflex','40101','401890','sandalia tipo huarache','sandalia de playa','caballero','26.0',1,849.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:06:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-006','P-011','maxiflex','40101','401891','sandalia tipo huarache','sandalia de playa','caballero','28.0',1,849.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:07:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-007','P-013','sport G','90711','500112','calzado deportivo','sub-urbano','caballero','26.5',1,699.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:08:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-008','P-014','Beleny','anahi','200218','calzado deportivo','urbano','dama','23.5',1,599.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:09:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-009','P-015','Beleny','anahi','200219','calzado deportivo','urbano','dama','24.5',1,599.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:10:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-010','P-016','Beleny','alicia','302010','zapatilla','sandalia','dama','26.0',1,629.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:11:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-011','P-018','Tochred','1123','600001','calzado deportivo','running','caballero','27.5',1,1599.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:12:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-012','P-021','sporforce','50004','600004','tenis deportivo','running','niña','20.5',1,749.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:13:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-013','P-023','T-pro','50006','600006','zapato formal','vestir','dama','24.5',1,999.90,'001 INSURGENTES','002 ALLENDE','2026-06-04','09:48:00','10:14:00','2026-06-04',4.6,17,'Camioneta Local',250.00,'Recibido'),
+('R-014','P-028','sporforce','50011','600011','tenis casual','escolar','niña','22.0',1,599.90,'001 INSURGENTES','002 ALLENDE','2026-06-05','09:49:00','10:03:00','2026-06-05',4.2,15,'Motocicleta de Envío',120.00,'Recibido'),
+('R-015','P-031','Blocky','50014','600014','sandalia','casual','dama','25.0',1,499.90,'001 INSURGENTES','002 ALLENDE','2026-06-05','09:49:00','10:04:00','2026-06-05',4.2,15,'Motocicleta de Envío',120.00,'Recibido'),
+('R-016','P-013','sport G','90711','500112','calzado deportivo','sub-urbano','caballero','28.5',1,699.90,'002 ALLENDE','001 INSURGENTES','2026-06-03','09:50:00','10:02:00','2026-06-03',4.2,15,'Motocicleta de Envío',120.00,'Recibido'),
+('R-017','P-018','Tochred','1123','600001','calzado deportivo','running','caballero','27.0',1,1599.90,'002 ALLENDE','001 INSURGENTES','2026-06-03','09:50:00','10:03:00','2026-06-03',4.2,15,'Motocicleta de Envío',120.00,'Recibido'),
+('R-018','P-020','Sport-Active','50009','600081','calzado deportivo','escolar','niño','18.5',1,699.90,'002 ALLENDE','001 INSURGENTES','2026-06-03','09:50:00','10:04:00','2026-06-03',4.2,15,'Motocicleta de Envío',120.00,'Recibido'),
+('R-019','P-022','MEX-SHOE','50005','600005','tenis casual','urbano','caballero','28.0',1,899.90,'002 ALLENDE','001 INSURGENTES','2026-06-04','09:50:00','10:05:00','2026-06-04',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-020','P-026','ILonus','50009','600009','calzado deportivo','futbol','caballero','29.0',1,1799.90,'002 ALLENDE','001 INSURGENTES','2026-06-04','09:50:00','10:06:00','2026-06-04',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-021','P-027','Sport-Active','50010','600010','tenis deportivo','futbol','niño','24.0',1,649.90,'002 ALLENDE','001 INSURGENTES','2026-06-04','09:50:00','10:07:00','2026-06-04',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-022','P-030','T-pro','50013','600013','zapato formal','vestir','caballero','28.0',1,1099.90,'002 ALLENDE','001 INSURGENTES','2026-06-04','09:50:00','10:08:00','2026-06-04',4.1,13,'Repartidor interno',90.00,'Recibido'),
+('R-023','P-032','Runred','1109','740015','tenis deportivo','running','caballero','25.5',1,1699.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:01:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-024','P-034','Sport-Active','50017','601017','tenis deportivo','futbol','niño','19.5',1,699.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:02:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-025','P-036','MEX-SHOE','48019','600019','tenis casual','urbano','caballero','27.0',1,899.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:03:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-026','P-040','ILonus','40023','780023','calzado deportivo','futbol','caballero','26.0',1,1799.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:04:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-027','P-042','sporforce','19039','600025','tenis casual','urbano','niño','21.0',1,649.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:05:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-028','P-044','T-pro','50027','600027','zapato formal','vestir','caballero','28.5',1,1099.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:06:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-029','P-046','Runred','1109','689029','tenis deportivo','running','caballero','25.0',1,1799.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:07:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido'),
+('R-030','P-048','Sport-Active','50031','600031','tenis deportivo','futbol','niño','21.0',1,699.90,'002 ALLENDE','001 INSURGENTES','2026-06-05','09:50:00','10:08:00','2026-06-05',4.7,17,'Camioneta Local',250.00,'Recibido');

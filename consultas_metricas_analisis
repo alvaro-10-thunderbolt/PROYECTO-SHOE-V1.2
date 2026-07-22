@@ -1,0 +1,192 @@
+-- ====================================================================
+-- CONSULTAS DE NEGOCIO - BLOQUE 1: OPERACIONES DE INVENTARIO
+-- ====================================================================
+
+-- 1. Inventario total de unidades por tienda
+SELECT 
+    t.nombre_tienda AS Tienda,
+    SUM(i.cantidad_disponible) AS Total_Pares_Disponibles
+FROM inventario i
+INNER JOIN tiendas t ON i.id_tienda = t.id_tienda
+GROUP BY t.nombre_tienda;
+
+-- 2. Distribución de productos por Marca
+SELECT 
+    id_marca AS Marca,
+    COUNT(id_producto) AS Modelos_Desarrollados,
+    SUM(stock_estandar) AS Stock_Objetivo_Total
+FROM productos
+GROUP BY id_marca
+ORDER BY Modelos_Desarrollados DESC;
+
+-- 3. Distribución de productos por Categoría y Subcategoría
+SELECT 
+    categoria AS Categoria,
+    sub_categoria AS Subcategoria,
+    COUNT(id_producto) AS Variedad_Modelos
+FROM productos
+GROUP BY categoria, sub_categoria
+ORDER BY categoria, Variedad_Modelos DESC;
+
+-- 4. Análisis de Inventario por Género (Segmentación de Mercado)
+SELECT 
+    p.genero AS Segmento_Genero,
+    SUM(i.cantidad_disponible) AS Pares_en_Existencia
+FROM inventario i
+INNER JOIN productos p ON i.id_producto = p.id_producto
+GROUP BY p.genero
+ORDER BY Pares_en_Existencia DESC;
+
+-- 5. Análisis de Inventario por Color (Variedad de Stock)
+SELECT 
+    p.color AS Color,
+    SUM(i.cantidad_disponible) AS Total_Unidades
+FROM inventario i
+INNER JOIN productos p ON i.id_producto = p.id_producto
+GROUP BY p.color
+ORDER BY Total_Unidades DESC;
+
+-- 6. Tiempo promedio de traslado por tipo de transporte
+SELECT 
+    tipo_transporte, 
+    ROUND(AVG(tiempo_traslado_minutos), 2) AS Promedio_Minutos
+FROM rutas_transporte
+GROUP BY tipo_transporte;
+
+-- 7. Distancia promedio recorrida por tipo de transporte
+SELECT 
+    tipo_transporte, 
+    ROUND(AVG(distancia), 2) AS Distancia_Promedio_KM
+FROM rutas_transporte
+GROUP BY tipo_transporte;
+
+-- 8. Costo total de transporte acumulado por tipo
+SELECT 
+    tipo_transporte, 
+    SUM(costo_traslado) AS Gasto_Total_Logistico
+FROM rutas_transporte
+GROUP BY tipo_transporte
+ORDER BY Gasto_Total_Logistico DESC;
+
+-- 9. Volumen de rutas por estatus de movimiento
+SELECT 
+    estatus_movimiento, 
+    COUNT(id_ruta) AS Cantidad_Rutas
+FROM rutas_transporte
+GROUP BY estatus_movimiento;
+
+-- 10. Tienda que más envía mercancía (Origen)
+SELECT 
+    tienda_origen, 
+    COUNT(id_ruta) AS Total_Envios
+FROM rutas_transporte
+GROUP BY tienda_origen
+ORDER BY Total_Envios DESC
+LIMIT 1;
+
+-- 11. Tienda que más recibe mercancía (Destino)
+SELECT 
+    tienda_destino, 
+    COUNT(id_ruta) AS Total_Recepciones
+FROM rutas_transporte
+GROUP BY tienda_destino
+ORDER BY Total_Recepciones DESC
+LIMIT 1;
+
+-- 12. Valor monetario total del inventario (Precio Venta)
+SELECT 
+    SUM(i.cantidad_disponible * p.precio_venta) AS Valor_Total_Inventario_MXN
+FROM inventario i
+INNER JOIN productos p ON i.id_producto = p.id_producto;
+
+-- 13. Productos con mayor rotación en rutas (Los más movidos)
+SELECT 
+    id_producto, 
+    COUNT(id_ruta) AS Numero_de_Traslados,
+    SUM(cantidad) AS Total_Pares_Transportados
+FROM rutas_transporte
+GROUP BY id_producto
+ORDER BY Total_Pares_Transportados DESC
+LIMIT 5;
+
+-- 14. Inventario por Talla (Curva de tallas)
+SELECT 
+    talla AS Talla, 
+    SUM(cantidad) AS Total_Pares_en_Ruta
+FROM rutas_transporte
+GROUP BY talla
+ORDER BY Total_Pares_en_Ruta DESC;
+
+-- 15. Productos con menor stock (Alerta de reabastecimiento)
+SELECT 
+    p.id_producto, 
+    p.id_modelo, 
+    i.cantidad_disponible
+FROM inventario i
+INNER JOIN productos p ON i.id_producto = p.id_producto
+WHERE i.cantidad_disponible < 5
+ORDER BY i.cantidad_disponible ASC;
+
+-- 16. Costo total de transporte por marca de calzado
+SELECT 
+    p.id_marca, 
+    SUM(r.costo_traslado) AS Inversion_Logistica_Total
+FROM rutas_transporte r
+INNER JOIN productos p ON r.id_producto = p.id_producto
+GROUP BY p.id_marca
+ORDER BY Inversion_Logistica_Total DESC;
+
+-- ==========================================
+-- BLOQUE 2: ANÁLISIS ESTADÍSTICO AVANZADO
+-- ==========================================
+
+-- Pareto: Análisis de concentración (80/20)
+
+SELECT 
+    id_producto, 
+    SUM(cantidad_disponible) AS Stock
+FROM inventario
+GROUP BY id_producto
+ORDER BY Stock DESC;
+
+-- Histogramas: Distribución de frecuencias
+
+SELECT 
+    CASE 
+        WHEN precio_venta BETWEEN 0 AND 500 THEN '0-500'
+        WHEN precio_venta BETWEEN 501 AND 1000 THEN '501-1000'
+        WHEN precio_venta BETWEEN 1001 AND 1500 THEN '1001-1500'
+        ELSE 'Más de 1500'
+    END AS Rango_Precio,
+    COUNT(id_producto) AS Frecuencia
+FROM productos
+GROUP BY Rango_Precio;
+
+-- 1. Distancia  Tiempo de traslado
+
+SELECT 
+    distancia AS Distancia_KM, 
+    tiempo_traslado_minutos AS Tiempo_Minutos
+FROM rutas_transporte;
+
+-- 2. Distancia  Costo de transporte
+
+SELECT 
+    distancia AS Distancia_KM, 
+    costo_traslado AS Costo_MXN
+FROM rutas_transporte;
+
+-- 3. Precio unitario  Precio de venta
+
+SELECT 
+    precio_unitario AS Costo_Compra, 
+    precio_venta AS Precio_Publico
+FROM productos;
+
+-- 4. Cantidad disponible -  Valor del inventario
+
+SELECT 
+    cantidad_disponible AS Unidades, 
+    (cantidad_disponible * precio_venta) AS Valor_Total
+FROM inventario i
+INNER JOIN productos p ON i.id_producto = p.id_producto;

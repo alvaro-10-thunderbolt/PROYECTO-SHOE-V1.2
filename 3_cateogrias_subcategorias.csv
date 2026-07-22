@@ -1,0 +1,25 @@
+Categoria,Subcategoria,Variedad_Modelos
+"bota casual",urbano,2
+"calzado deportivo",urbano,4
+"calzado deportivo",futbol,3
+"calzado deportivo",sub-urbano,2
+"calzado deportivo",running,1
+"calzado deportivo",escolar,1
+sandalia,casual,4
+sandalia,playa,3
+"sandalia deportiva","sandalia de goma",1
+"sandalia plana",casual,2
+"sandalia plana","sandalia de goma",1
+"sandalia tipo huarache","sandalia de playa",4
+"sandalia tipo huarache",casual,2
+tenis,deportivo,2
+"tenis casual",urbano,9
+"tenis casual",escolar,1
+"tenis deportivo",running,5
+"tenis deportivo",gym,3
+"tenis deportivo",escolar,3
+"tenis deportivo",futbol,2
+"tennis casual",urbano,1
+zapatilla,sandalia,2
+"zapato formal",vestir,5
+"zapato formal",formal-urbano,2
