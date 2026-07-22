@@ -29,7 +29,22 @@ Sistema integral de gestión de inventario y logística diseñado para optimizar
 * **Documentación Técnica y Reporte Ejecutivo:** Documentación detallada del ciclo operativo por capas.
 
 ## 📊 Capturas del Dashboard y Evidencia Gráfica
-*(Sección de paneles de Power BI, diagrama Ishikawa y diagrama de flujo por capas).*
+## 📊 Capturas del Dashboard y Evidencia Gráfica
+
+### 🖥️ Cuadro de Mando (Power BI)
+<p align="center">
+  <img src="./assets/dashboard.png" alt="Dashboard Power BI" width="100%">
+</p>
+
+### 🔄 Diagrama de Flujo por Capas
+<p align="center">
+  <img src="./assets/flujo_capas.png" alt="Diagrama de Flujo" width="100%">
+</p>
+
+### 🔍 Gráfico de Ishikawa (Causa Raíz)
+<p align="center">
+  <img src="./assets/ishikawa.png" alt="Diagrama de Ishikawa" width="100%">
+</p>
 
 ## 📁 Estructura de Carpetas del Proyecto
 ```text
